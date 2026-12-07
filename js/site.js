@@ -13,9 +13,8 @@
   const projLinks=(window.PROJECTS||[]).map(p=>`<li><a href="projects.html#${p.slug}">${p.name}<small>${[p.suburb].filter(Boolean).join('')}</small></a></li>`).join('');
   const svcLinks=(window.SERVICES||[]).map((x,i)=>`<li><a href="services.html#s${i+1}">${x.title}</a></li>`).join('');
   document.body.insertAdjacentHTML('beforeend',`<footer class="site-footer" itemscope itemtype="https://schema.org/RealEstateAgent">
-    <div class="ft-brand"><a href="index.html" aria-label="${S.name} home"><img src="img/brand/wordmark-black.png" alt="Spinelli" width="900" height="105"></a></div>
-    <div class="ft-grid">
-      <div class="ft-about"><h2>${S.name} <em>Project Marketing</em></h2>
+        <div class="ft-grid">
+      <div class="ft-about"><h2><a href="index.html" aria-label="${S.name} home"><img src="img/brand/wordmark-black.png" alt="Spinelli" width="900" height="105"></a><em>Project Marketing</em></h2>
         <p>Specialist project marketing and off-the-plan sales for residential and mixed-use developments across the Illawarra and South Coast of NSW.</p></div>
       <nav aria-label="Projects"><h3>Projects</h3><ul>${projLinks}<li><a href="projects.html">All projects</a></li></ul></nav>
       <nav aria-label="Services"><h3>Services</h3><ul>${svcLinks}</ul></nav>
