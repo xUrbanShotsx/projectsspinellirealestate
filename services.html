@@ -1,8 +1,18 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Services — Spinelli Real Estate Projects</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700&family=Playfair+Display:wght@500;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="css/style.css"></head><body data-page="services">
-<main><h2 class="title" style="padding-bottom:60px">Services</h2><div class="page svc">
-<article><h3>Project Marketing</h3><p>Brand, campaign and positioning for residential and mixed-use projects, from launch through to completion.</p></article>
-<article><h3>Sales &amp; Buyer Registration</h3><p>Managing enquiries, buyer registrations and off-the-plan sales from first contact to exchange.</p></article>
-<article><h3>Display Suites &amp; Digital</h3><p>Display suite presentation, project websites, imagery and digital advertising.</p></article>
-<article><h3>Commercial &amp; Land</h3><p>Marketing of commercial and retail space, and of land subdivisions.</p></article>
-</div></main>
-<script src="js/art.js"></script><script src="js/data.js"></script><script src="js/site.js"></script></body></html>
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Services — Spinelli Real Estate Projects</title><meta name="description" content="End-to-end project marketing for residential developers in the Illawarra, from feasibility and branding through to settlement."><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700&family=Playfair+Display:wght@500;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="css/style.css"></head><body data-page="services">
+<main>
+<section class="svc-hero"><p class="k">Project Marketing</p><h1>From concept to keys.</h1>
+<p class="l">We work alongside developers from the very first feasibility conversation through to the final settlement, bringing local market knowledge, an active buyer network and campaign expertise.</p>
+<a class="btn" href="contact.html">Talk to us about your project</a></section>
+<div class="band"><img id="bandimg" alt=""></div>
+<div class="sec-h"><h2>What we do</h2></div>
+<div class="srows" id="srows"></div>
+<div class="sec-h"><h2>How it works</h2></div>
+<div class="process"><div><b>Plan</b><span>Feasibility, pricing and positioning</span></div><div><b>Launch</b><span>Brand, renders, collateral and website</span></div><div><b>Sell</b><span>Campaign, qualified buyers and contracts</span></div><div><b>Settle</b><span>Settlement management and developer reporting</span></div></div>
+<section class="cta"><h2>Launching a project?</h2><p id="ctaline"></p><a class="btn solid" href="contact.html">Get in touch</a></section>
+</main>
+<script src="js/art.js"></script><script src="js/data.js"></script><script src="js/site.js"></script>
+<script>
+var im=PROJECTS.filter(function(p){return p.image});if(im.length)document.getElementById('bandimg').src=im[im.length-1].image;else document.querySelector('.band').remove();
+document.getElementById('srows').innerHTML=SERVICES.map(function(s,i){return '<article class="srow"><span class="n">0'+(i+1)+'</span><h3>'+s.title+'</h3><p>'+s.body+'</p><ul>'+s.detail.map(function(d){return '<li>'+d+'</li>'}).join('')+'</ul></article>'}).join('');
+document.getElementById('ctaline').textContent=[SITE.email,SITE.phone].filter(Boolean).join('  ·  ');
+</script></body></html>

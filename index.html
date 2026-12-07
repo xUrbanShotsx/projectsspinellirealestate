@@ -22,8 +22,7 @@
   function run(){clearInterval(t);if(P.length>1&&!matchMedia('(prefers-reduced-motion:reduce)').matches)t=setInterval(function(){go(i+1)},6000)}
   d.forEach(function(b){b.onclick=function(){go(+b.dataset.i);run()}});go(0);run();
   document.getElementById('featured').innerHTML=P.slice(0,3).map(function(p){return '<a href="contact.html?project='+encodeURIComponent(p.name)+'"><div class="ph"><img src="'+p.image+'" alt="'+p.name+'"></div><h3>'+p.name+'</h3><small>'+[p.suburb,TYPES[p.type]].filter(Boolean).join(' · ')+'</small><em>'+STATUSES[p.status]+'</em></a>'}).join('');
-  var sv=[['Project Marketing','Brand, campaign and positioning from launch through to completion.'],['Sales & Buyer Registration','Enquiries, registrations and off-the-plan sales from first contact to exchange.'],['Display Suites & Digital','Display suite presentation, project websites, imagery and advertising.'],['Commercial & Land','Marketing of commercial and retail space, and land subdivisions.']];
-  document.getElementById('svclist').innerHTML=sv.map(function(x,k){return '<a href="services.html"><span class="n">0'+(k+1)+'</span><h3>'+x[0]+'</h3><p>'+x[1]+'</p><span>→</span></a>'}).join('');
+  document.getElementById('svclist').innerHTML=SERVICES.slice(0,5).map(function(x,k){return '<a href="services.html"><span class="n">0'+(k+1)+'</span><h3>'+x.title+'</h3><p>'+x.body.split('. ')[0].replace(/\.$/,'')+'.</p><span>→</span></a>'}).join('');
   document.getElementById('ctaline').textContent=[SITE.email,SITE.phone].filter(Boolean).join('  ·  ');
 })();
 </script></body></html>
