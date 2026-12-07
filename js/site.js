@@ -2,13 +2,14 @@
   const S=window.SITE,page=document.body.dataset.page;
   const NAV=[['projects.html','Projects','projects'],['services.html','Services','services'],['contact.html','Contact','contact']];
   const initial=(S.name||'S').trim()[0]+'.';
+  document.head.insertAdjacentHTML('beforeend','<link rel="icon" type="image/png" href="img/brand/favicon.png"><meta name="theme-color" content="#5dc2e6">');
   document.body.insertAdjacentHTML('afterbegin',`<header class="site-header"><div class="in">
-    <a class="logo" href="index.html" aria-label="${S.name}"><b>${initial}</b><span>${S.name}<br>${S.tagline||''}</span></a>
+    <a class="logo" href="index.html" aria-label="${S.name}"><img class="wm" src="img/brand/wordmark-blue.png" alt="${S.name.split(' ')[0].toUpperCase()}"><img class="mono" src="img/brand/monogram-blue.png" alt=""><span>${S.tagline||''}</span></a>
     <button class="burger" aria-label="Menu"><i></i><i></i></button>
     <ul class="nav">${NAV.map(n=>`<li><a href="${n[0]}" class="${page===n[2]?'on':''}">${n[1]}</a></li>`).join('')}</ul></div></header>`);
   const off=(S.offices||[]).map(o=>`<div><strong>${o.name||''}</strong>${(o.address||[]).map(l=>`<p>${l}</p>`).join('')}${o.phone?`<p>${o.phone}</p>`:''}${o.email?`<p>${o.email}</p>`:''}</div>`).join('');
   const single=!off&&(S.phone||S.email)?`<div class="offices"><div><strong>${S.name}</strong>${S.phone?`<p>${S.phone}</p>`:''}${S.email?`<p>${S.email}</p>`:''}</div></div>`:'';
-  document.body.insertAdjacentHTML('beforeend',`<footer class="site-footer">${off?`<div class="offices">${off}</div>`:single}<div class="legal"><a href="#">Privacy Policy</a> &nbsp;|&nbsp; <a href="#">Disclaimer</a></div></footer>`);
+  document.body.insertAdjacentHTML('beforeend',`<footer class="site-footer"><div class="brandband"><img src="img/brand/wordmark-white.png" alt="Spinelli"></div>${off?`<div class="offices">${off}</div>`:single}<div class="legal"><a href="#">Privacy Policy</a> &nbsp;|&nbsp; <a href="#">Disclaimer</a></div></footer>`);
   const b=document.querySelector('.burger'),nav=document.querySelector('.nav');
   b.onclick=()=>{b.classList.toggle('open',nav.classList.toggle('open'))};
 

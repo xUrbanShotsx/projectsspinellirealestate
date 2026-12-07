@@ -1,4 +1,4 @@
-:root{--bg:#fcf4f0;--ink:#53170e;--muted:#a08e89;
+:root{--bg:#fcf4f0;--ink:#53170e;--muted:#a08e89;--blue:#5dc2e6;
  --serif:'Playfair Display','Noe Display',Georgia,serif;
  --sans:'Hanken Grotesk','Akkurat','Helvetica Neue',Arial,sans-serif}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -11,8 +11,8 @@ a{color:inherit;text-decoration:none}img,svg{display:block;max-width:100%}
 .site-header{position:fixed;top:0;left:0;right:0;z-index:50;background:var(--bg);height:70px;padding:0 12px}
 .site-header .in{height:100%;display:flex;align-items:flex-start;justify-content:space-between;border-bottom:1px solid var(--ink)}
 .logo{display:flex;align-items:center;gap:14px;padding-top:12px}
-.logo b{font-family:var(--serif);font-weight:800;font-size:42px;line-height:1;letter-spacing:-1.5px}
-.logo span{font-size:10px;letter-spacing:.14em;text-transform:uppercase;line-height:1.25;padding-top:4px}
+.logo{gap:16px;padding-top:20px}.logo .wm{height:21px;width:auto}.logo .mono{display:none;height:32px;width:auto}
+.logo span{font-size:10px;letter-spacing:.18em;text-transform:uppercase;line-height:1;padding-top:3px;border-left:1px solid var(--ink);padding-left:16px}
 .nav{display:flex;gap:38px;list-style:none;padding-top:30px}
 .nav a{font-size:11px;letter-spacing:.6px;text-transform:uppercase;padding-bottom:8px;display:block}
 .nav a.on{font-weight:700}
@@ -174,3 +174,11 @@ textarea{min-height:100px;resize:vertical}
 .pn .dl span{font-size:15px;line-height:1.4;display:block}
 @media(min-width:1001px){.pn{opacity:.5}.pn.on{opacity:1}}
 @media(max-width:1000px){.wwd{grid-template-columns:1fr}.wwd-nav{display:none}.pn .dl{grid-template-columns:1fr}.pn .dl div{border-right:0;margin-right:0;border-bottom:1px solid rgba(83,23,14,.25);padding:14px 0}}
+
+/* brand */
+.brandband{background:var(--blue);margin:0 0 40px;padding:clamp(56px,9vw,120px) 20px;display:flex;justify-content:center}
+.brandband img{width:min(640px,72%);height:auto}
+.site-footer{padding-top:0;padding-left:0;padding-right:0}
+.site-footer .offices,.site-footer .legal{padding:0 12px}
+.site-footer .offices+.legal{margin-top:0}
+@media(max-width:700px){.logo .wm{display:none}.logo .mono{display:block}.logo{padding-top:16px}.logo span{display:block;border:0;padding-left:0;font-size:9px;letter-spacing:.14em}}
