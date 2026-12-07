@@ -7,9 +7,27 @@
     <a class="logo" href="index.html" aria-label="${S.name}"><img class="mono" src="img/brand/monogram-ink.png" alt="Spinelli"><span>Project Marketing</span></a>
     <button class="burger" aria-label="Menu"><i></i><i></i></button>
     <ul class="nav">${NAV.map(n=>`<li><a href="${n[0]}" class="${page===n[2]?'on':''}">${n[1]}</a></li>`).join('')}</ul></div></header>`);
-  const off=(S.offices||[]).map(o=>`<div><strong>${o.name||''}</strong>${(o.address||[]).map(l=>`<p>${l}</p>`).join('')}${o.phone?`<p>${o.phone}</p>`:''}${o.email?`<p>${o.email}</p>`:''}</div>`).join('');
-  const single=!off&&(S.phone||S.email)?`<div class="offices"><div><strong>${S.name}</strong>${S.phone?`<p>${S.phone}</p>`:''}${S.email?`<p>${S.email}</p>`:''}</div></div>`:'';
-  document.body.insertAdjacentHTML('beforeend',`<footer class="site-footer"><div class="brandband"><img src="img/brand/wordmark-ink.png" alt="Spinelli"></div>${off?`<div class="offices">${off}</div>`:single}<div class="legal"><a href="#">Privacy Policy</a> &nbsp;|&nbsp; <a href="#">Disclaimer</a></div></footer>`);
+  const o0=(S.offices||[])[0]||{};
+  const addr=(o0.address||[]).join(', ');
+  const tel=(S.phone||'').replace(/[^\d+]/g,'').replace(/^0/,'+61');
+  const projLinks=(window.PROJECTS||[]).map(p=>`<li><a href="projects.html#${p.slug}">${p.name}<small>${[p.suburb].filter(Boolean).join('')}</small></a></li>`).join('');
+  const svcLinks=(window.SERVICES||[]).map((x,i)=>`<li><a href="services.html#s${i+1}">${x.title}</a></li>`).join('');
+  document.body.insertAdjacentHTML('beforeend',`<footer class="site-footer" itemscope itemtype="https://schema.org/RealEstateAgent">
+    <div class="ft-brand"><a href="index.html" aria-label="${S.name} home"><img src="img/brand/wordmark-ink.png" alt="Spinelli" width="900" height="105"></a></div>
+    <div class="ft-grid">
+      <div class="ft-about"><h2>${S.name} <em>Project Marketing</em></h2>
+        <p>Specialist project marketing and off-the-plan sales for residential and mixed-use developments across the Illawarra and South Coast of NSW.</p></div>
+      <nav aria-label="Projects"><h3>Projects</h3><ul>${projLinks}<li><a href="projects.html">All projects</a></li></ul></nav>
+      <nav aria-label="Services"><h3>Services</h3><ul>${svcLinks}</ul></nav>
+      <div><h3>Contact</h3><address>
+        <strong itemprop="name">${S.name} Projects</strong>
+        <span itemprop="address" itemscope itemtype="https://schema.org/PostalAddress">${(o0.address||[]).map(l=>`<span>${l}</span>`).join('')}</span>
+        ${S.phone?`<a href="tel:${tel}" itemprop="telephone">${S.phone}</a>`:''}
+        ${S.email?`<a href="mailto:${S.email}" itemprop="email">${S.email}</a>`:''}
+        <a class="btn" href="contact.html">Enquire</a></address></div>
+    </div>
+    <div class="ft-base"><span>© ${new Date().getFullYear()} ${S.name}. All rights reserved.</span><span>Renders and images are indicative only.</span><a href="#top">Back to top ↑</a></div>
+  </footer>`);
   const b=document.querySelector('.burger'),nav=document.querySelector('.nav');
   b.onclick=()=>{b.classList.toggle('open',nav.classList.toggle('open'))};
 
@@ -27,7 +45,7 @@
       tabs.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x.dataset.k===st));
       const items=PROJECTS.filter(p=>st==='all'||p.status===st);
       if(!PROJECTS.length){rows.innerHTML=`<div class="empty"><p>New projects will be announced here soon.</p><a class="btn" href="contact.html">Register interest</a></div>`;return}
-      rows.innerHTML=items.map(p=>`<article class="row" style="opacity:0;transform:translateY(20px);transition:opacity .8s,transform .8s">
+      rows.innerHTML=items.map(p=>`<article class="row" id="${p.slug}" style="opacity:0;transform:translateY(20px);transition:opacity .8s,transform .8s">
         <a class="img" href="contact.html?project=${encodeURIComponent(p.name)}">${p.image?`<img src="${p.image}" alt="${p.name}">`:art(p.type||'apartments',PROJECTS.indexOf(p)+1,'day')}</a>
         <div class="txt"><h3>${p.name}</h3><div class="sub">${sub(p)}</div>${(p.description||[]).map(t=>`<p>${t}</p>`).join('')}
         <a class="btn" href="contact.html?project=${encodeURIComponent(p.name)}">Enquire</a></div></article>`).join('');
