@@ -4,15 +4,27 @@
 <p class="l">We work alongside developers from the very first feasibility conversation through to the final settlement, bringing local market knowledge, an active buyer network and campaign expertise.</p>
 <a class="btn" href="contact.html">Talk to us about your project</a></section>
 <div class="band"><img id="bandimg" alt=""></div>
-<div class="sec-h"><h2>What we do</h2></div>
-<div class="srows" id="srows"></div>
-<div class="sec-h"><h2>How it works</h2></div>
-<div class="process"><div><b>Plan</b><span>Feasibility, pricing and positioning</span></div><div><b>Launch</b><span>Brand, renders, collateral and website</span></div><div><b>Sell</b><span>Campaign, qualified buyers and contracts</span></div><div><b>Settle</b><span>Settlement management and developer reporting</span></div></div>
+<div class="sec-h"><h2>What we do</h2><a href="contact.html">Start a conversation</a></div>
+<div class="wwd"><nav class="wwd-nav" id="wnav" aria-label="Services"></nav><div id="wpanels"></div></div>
 <section class="cta"><h2>Launching a project?</h2><p id="ctaline"></p><a class="btn solid" href="contact.html">Get in touch</a></section>
 </main>
 <script src="js/art.js"></script><script src="js/data.js"></script><script src="js/site.js"></script>
 <script>
 var im=PROJECTS.filter(function(p){return p.image});if(im.length)document.getElementById('bandimg').src=im[im.length-1].image;else document.querySelector('.band').remove();
-document.getElementById('srows').innerHTML=SERVICES.map(function(s,i){return '<article class="srow"><span class="n">0'+(i+1)+'</span><h3>'+s.title+'</h3><p>'+s.body+'</p><ul>'+s.detail.map(function(d){return '<li>'+d+'</li>'}).join('')+'</ul></article>'}).join('');
+var PH=['Plan','Launch','Launch','Launch','Sell','Sell','Settle','Settle'];
+var nav='',last='';
+SERVICES.forEach(function(x,i){if(PH[i]!==last){last=PH[i];nav+='<div class="ph">'+last+'</div>'}nav+='<a href="#s'+(i+1)+'" data-i="'+i+'"><i>0'+(i+1)+'</i>'+x.title+'</a>'});
+document.getElementById('wnav').innerHTML=nav+'<div class="bar"><b id="prog"></b></div>';
+document.getElementById('wpanels').innerHTML=SERVICES.map(function(x,i){
+ var parts=x.body.split('. '),lead=parts.shift(),rest=parts.join('. ');
+ return '<article class="pn" id="s'+(i+1)+'" data-i="'+i+'"><div class="top"><span>'+PH[i]+'</span><span>0'+(i+1)+' / 0'+SERVICES.length+'</span></div>'+
+ '<span class="num" aria-hidden="true">0'+(i+1)+'</span><h3>'+x.title+'</h3>'+
+ '<p class="lede"><em>'+lead+'.</em> '+rest+'</p>'+
+ '<div class="dl">'+x.detail.map(function(d,k){return '<div><small>0'+(k+1)+'</small><span>'+d+'</span></div>'}).join('')+'</div></article>'}).join('');
+var links=document.querySelectorAll('#wnav a'),pns=document.querySelectorAll('.pn');
+function spy(){var y=innerHeight*.55,cur=0;pns.forEach(function(p,i){if(p.getBoundingClientRect().top<y)cur=i});
+ pns.forEach(function(p,i){p.classList.toggle('on',i===cur)});links.forEach(function(l,i){l.classList.toggle('on',i===cur)});
+ document.getElementById('prog').style.width=((cur+1)/pns.length*100)+'%'}
+addEventListener('scroll',spy,{passive:true});spy();
 document.getElementById('ctaline').textContent=[SITE.email,SITE.phone].filter(Boolean).join('  ·  ');
 </script></body></html>
