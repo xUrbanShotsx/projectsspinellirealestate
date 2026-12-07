@@ -102,3 +102,17 @@ window.SERVICES = [
   ]
  }
 ];
+
+/* Short summaries + phase for the homepage overview */
+(function(){
+  var short=['An honest read on what the market will bear, from comparable sales to staged release.',
+   'An identity buyers connect with: name, visual brand and tone of voice.',
+   'Briefing your render team, then building brochures, signage and display materials.',
+   'A dedicated project site, built to convert and kept live through the campaign.',
+   'Digital, social, database and signage, with every lead managed through to contract.',
+   'Finance, intent and timeline checked before any contract is issued.',
+   'Buyer communication, finance check-ins and inspections through to keys in hand.',
+   'Regular reporting on enquiry volume, lead quality and contract status.'];
+  var phase=['Plan','Launch','Launch','Launch','Sell','Sell','Settle','Settle'];
+  SERVICES.forEach(function(s,i){s.short=short[i];s.phase=phase[i]});
+})();
