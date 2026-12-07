@@ -35,16 +35,11 @@
 
   const grid=document.getElementById('grid');
   if(grid){
-    const pills=document.getElementById('pills');let st='all';
-    const used=Object.keys(STATUSES).filter(k=>PROJECTS.some(p=>p.status===k));
-    pills.innerHTML=used.length>1?[['all','All'],...used.map(k=>[k,STATUSES[k]])].map(([k,v])=>`<button data-k="${k}">${v}</button>`).join(''):'';
     function render(){
-      pills.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x.dataset.k===st));
       if(!PROJECTS.length){grid.outerHTML='<p class="empty">New projects will be announced here soon.</p>';return}
-      grid.innerHTML=PROJECTS.filter(p=>st==='all'||p.status===st).map(p=>`<a class="tile" id="${p.slug}" href="contact.html?project=${encodeURIComponent(p.name)}"><div class="ph">${p.image?`<img src="${p.image}" alt="${p.name}, ${p.suburb||''}" loading="lazy">`:art(p.type||'apartments',PROJECTS.indexOf(p)+1,'day')}<span class="view">ENQUIRE</span></div><h3>${p.name}${p.suburb?', '+p.suburb:''}</h3></a>`).join('');
+      grid.innerHTML=PROJECTS.map(p=>`<a class="tile" id="${p.slug}" href="contact.html?project=${encodeURIComponent(p.name)}"><div class="ph">${p.image?`<img src="${p.image}" alt="${p.name}, ${p.suburb||''}" loading="lazy">`:art(p.type||'apartments',PROJECTS.indexOf(p)+1,'day')}<span class="view">ENQUIRE</span></div><h3>${p.name}${p.suburb?', '+p.suburb:''}</h3></a>`).join('');
     }
     window.renderProjects=render;
-    pills.onclick=e=>{if(e.target.dataset.k){st=e.target.dataset.k;render()}};
     render();
   }
   const cf=document.getElementById('contactform');
