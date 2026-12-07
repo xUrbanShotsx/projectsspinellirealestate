@@ -16,6 +16,8 @@ window.SITE = {
    type ('duplex' | 'townhouse' | 'apartments' | 'mixed' | 'land'),
    image ('img/name.jpg' — optional), description: ['paragraph', 'paragraph'] */
 window.PROJECTS = [
+  { slug:'cascadia', name:'Cascadia', suburb:'Calderwood Valley', status:'selling', type:'land', image:'img/cascadia.jpg',
+    description:['Shawood by Sekisui House at Cascadia, Calderwood Valley. Architecturally crafted homes and elevated land lots with escarpment-to-ocean views, surrounded by parks, reserves and tree-lined walks.'] },
   { slug:'elevation-77', name:'Elevation 77', suburb:'Shellharbour City Centre', status:'sold', type:'apartments', image:'img/elevation-77.jpg',
     description:['A landmark mixed-use tower in the heart of Shellharbour City Centre. Over 50 apartments sold off the plan, premium residences above an activated ground-floor retail precinct.','Eight storeys, 50 homes. Practical completion achieved December 2022, with secure basement parking, lift access and ground-floor retail tenancies.'] },
   { slug:'bluewater', name:'Bluewater', suburb:'Kiama', status:'sold', type:'apartments', image:'img/bluewater.jpg',
