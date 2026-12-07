@@ -118,3 +118,41 @@ window.SERVICES = [
   var phase=['Plan','Launch','Launch','Launch','Sell','Sell','Settle','Settle'];
   SERVICES.forEach(function(s,i){s.short=short[i];s.phase=phase[i]});
 })();
+
+/* Individual project pages. media layouts: 'full' (edge to edge), 'inset' (one image, padded), 'pair' (two side by side). */
+window.PAGES = {
+ 'cascadia': { address:'Cascadia, Calderwood Valley NSW', category:'Land & Home', price:'Land from $657,000 · Homes from $1,335,000',
+  hero:'img/cascadia/11.jpg', headline:'Architecturally crafted homes in the heart of Calderwood Valley.',
+  intro:'Shawood by Sekisui House brings Japanese precision and sustainable design to Cascadia: elevated lots with escarpment-to-ocean views, surrounded by parks, reserves and tree-lined walks.',
+  lead:{layout:'full', imgs:['img/cascadia/10.jpg']},
+  sections:[
+   {h:'The Community', p:'Cascadia is Calderwood Valley’s newest master-planned community, and one of the Illawarra’s most anticipated addresses. Elevated above the valley floor, the first release of generous lots sits against the backdrop of Johnsons Spur, with views stretching from the escarpment all the way to the ocean shore.', media:{layout:'pair', imgs:['img/cascadia/7.jpg','img/cascadia/8.jpg']}},
+   {h:'Shawood by Sekisui House', p:'Shawood homes are built by Sekisui House, one of Australia’s most respected residential builders and the holder of a 4 Gold Star iCIRT rating, the industry’s highest benchmark for trustworthiness and build quality. Each home is individually crafted, architecturally designed and finished to a standard that reflects decades of Japanese innovation applied to Australian living.', media:{layout:'pair', imgs:['img/cascadia/3.jpg','img/cascadia/4.jpg']}},
+   {h:'Living at Cascadia', p:'Parks and reserves are woven through the estate, schools and a future town centre are walkable from your door, and Shellharbour’s beaches and the Royal National Park are a short drive away. Land lots range from 439 to 926 sqm, with both land-only and home and land packages available. First release is now selling.', media:{layout:'full', imgs:['img/cascadia/9.jpg']}}
+  ]},
+ 'elevation-77': { address:'77 Shellharbour Road, Shellharbour City Centre NSW', category:'Multi-Level Residential', price:'Sold over 50 off the plan',
+  hero:'img/elevation-77.jpg', headline:'A landmark mixed-use tower in the heart of Shellharbour City Centre.',
+  intro:'Eight storeys, 50 homes. Premium residences above an activated ground-floor retail precinct, with secure basement parking and lift access. Practical completion was achieved in December 2022.',
+  lead:{layout:'full', imgs:['img/elevation-77/6.jpg']},
+  sections:[
+   {h:'Life at Elevation 77', p:'Life at Elevation 77 is defined by the moments between. Morning coffee from the café below, evenings on your balcony as the sun drops behind the escarpment, weekends spent walking to the lake or the village without once touching your car. This is urban living on the Illawarra coast: unhurried, elevated, and entirely your own.', media:{layout:'pair', imgs:['img/elevation-77/2.jpg','img/elevation-77/3.jpg']}},
+   {h:'The Residences', p:'Each residence has been designed to bring the outside in, with generous glazing, north-facing aspects and premium finishes that make every room feel like a considered choice. The rooftop terrace becomes a natural extension of your home, a space to entertain, to unwind, or simply to take in the view.', media:{layout:'pair', imgs:['img/elevation-77/4.jpg','img/elevation-77/5.jpg']}},
+   {h:'Sold Out', p:'Elevation 77 achieved outstanding results with over 50 apartments sold off the plan, a testament to the strength of the Illawarra market and the quality of the development. Contact our projects team to hear about upcoming Spinelli developments.'}
+  ]},
+ 'bluewater': { address:'9 Bong Bong Street, Kiama NSW', category:'Multi-Level Residential', price:'23 apartments',
+  hero:'img/bluewater.jpg', headline:'A boutique coastal apartment building above Kiama’s iconic blowhole headland.',
+  intro:'23 residences designed for the discerning coastal buyer, capturing panoramic ocean and harbour views. Sold out in March 2021 and completed in November 2022.',
+  lead:{layout:'full', imgs:['img/bluewater/6.jpg']},
+  sections:[
+   {h:'Coastal Living', p:'Kiama is a town that gets under your skin. The sound of the blowhole on a still morning. The smell of salt in the air as you walk to the farmers market. The way the light sits on the harbour at dusk: golden, unhurried, entirely its own.', media:{layout:'pair', imgs:['img/bluewater/2.jpg','img/bluewater/3.jpg']}},
+   {h:'The Residences', p:'Bluewater was designed for those who have found this place and decided they never want to leave. Each residence opens to the ocean through full-width glazing and north-facing terraces, so that the sea is never a backdrop. It is the view you wake up to, the one you come home to.', media:{layout:'pair', imgs:['img/bluewater/4.jpg','img/bluewater/5.jpg']}}
+  ]},
+ 'greenacre': { address:'16a Greenacre Road, Wollongong NSW', category:'Duplex', price:'Completed March 2023',
+  hero:'img/greenacre.jpg', headline:'A considered duplex residence on a tree-lined street in Wollongong.',
+  intro:'Space, light, and a neighbourhood that actually feels like one. Close to the ocean, the arts precinct and the train to Sydney. Completed March 2023 and now under management.',
+  lead:{layout:'full', imgs:['img/greenacre/6.jpg']},
+  sections:[
+   {h:'The Neighbourhood', p:'Wollongong is a city that has quietly become one of the most compelling places to live on the east coast. The ocean is minutes away. The escarpment rises behind you. The food scene has arrived, the arts precinct is alive, and the train to Sydney means you can have it all without sacrificing any of it.', media:{layout:'pair', imgs:['img/greenacre/2.jpg','img/greenacre/3.jpg']}},
+   {h:'The Residence', p:'Greenacre places you at the heart of this, on a tree-lined street where the pace slows and the city noise fades, but everything you need is still within reach. This is Wollongong living at its most considered.', media:{layout:'pair', imgs:['img/greenacre/4.jpg','img/greenacre/5.jpg']}}
+  ]}
+};

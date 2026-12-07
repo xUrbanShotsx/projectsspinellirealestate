@@ -10,7 +10,7 @@
   const o0=(S.offices||[])[0]||{};
   const addr=(o0.address||[]).join(', ');
   const tel=(S.phone||'').replace(/[^\d+]/g,'').replace(/^0/,'+61');
-  const projLinks=(window.PROJECTS||[]).map(p=>`<li><a href="projects.html#${p.slug}">${p.name}<small>${[p.suburb].filter(Boolean).join('')}</small></a></li>`).join('');
+  const projLinks=(window.PROJECTS||[]).map(p=>`<li><a href="project.html?p=${p.slug}">${p.name}<small>${[p.suburb].filter(Boolean).join('')}</small></a></li>`).join('');
   const svcLinks=(window.SERVICES||[]).map((x,i)=>`<li><a href="services.html#s${i+1}">${x.title}</a></li>`).join('');
   document.body.insertAdjacentHTML('beforeend',`<footer class="site-footer" itemscope itemtype="https://schema.org/RealEstateAgent">
         <div class="ft-grid">
@@ -33,11 +33,45 @@
   const heroEl=document.getElementById('hero');
   if(heroEl&&!heroEl.children.length) heroEl.innerHTML=S.heroImage?`<img src="${S.heroImage}" alt="">`:art('apartments',2,'dusk');
 
+
+  /* project tile (grid + carousel) — links to the project page */
+  function tileHTML(p){return `<a class="tile" id="${p.slug}" href="project.html?p=${p.slug}"><div class="ph">${p.image?`<img src="${p.image}" alt="${p.name}, ${p.suburb||''}" loading="lazy">`:art(p.type||'apartments',PROJECTS.indexOf(p)+1,'day')}<span class="view">VIEW</span></div><h3>${p.name}${p.suburb?', '+p.suburb:''}</h3></a>`}
+  window.tileHTML=tileHTML;
+
+  /* individual project page */
+  const pj=document.getElementById('proj');
+  if(pj){
+    const slug=new URLSearchParams(location.search).get('p');
+    const p=PROJECTS.find(x=>x.slug===slug), d=(window.PAGES||{})[slug];
+    if(!p||!d){pj.innerHTML='<section class="pj-info"><h2>Project not found</h2><div><p class="lead-serif">We couldn\u2019t find that project.</p><a class="btn" href="projects.html">All projects</a></div></section>';}
+    else{
+      const full=SITE.name+' '+SITE.tagline, title=`${p.name}, ${p.suburb} — ${SITE.name} Project Marketing`;
+      document.title=title;
+      const setm=(sel,v)=>{const e=document.querySelector(sel);if(e)e.setAttribute('content',v)};
+      setm('meta[name="description"]',d.headline+' '+d.intro);
+      const can=document.querySelector('link[rel="canonical"]'); if(can)can.href='https://projects.spinellirealestate.com.au/project?p='+slug;
+      const img=(src,alt)=>`<img src="${src}" alt="${alt}" loading="lazy">`;
+      const media=m=>!m?'':m.layout==='full'?`<div class="pj-full">${img(m.imgs[0],p.name)}</div>`:m.layout==='inset'?`<div class="pj-inset">${img(m.imgs[0],p.name)}</div>`:`<div class="pj-pair">${m.imgs.map(x=>img(x,p.name)).join('')}</div>`;
+      const others=PROJECTS.filter(x=>x.slug!==slug);
+      pj.innerHTML=`
+      <section class="pj-hero"><img src="${d.hero}" alt="${p.name}, ${p.suburb}"><h1>${p.name}<span>${p.suburb}</span></h1></section>
+      <section class="pj-info">
+        <dl class="pj-facts"><div><dt>Address</dt><dd>${d.address}</dd></div><div><dt>Project type</dt><dd>${d.category}</dd></div><div><dt>Status</dt><dd>${STATUSES[p.status]||''}</dd></div>${d.price?`<div><dt>Details</dt><dd>${d.price}</dd></div>`:''}</dl>
+        <div><h2>${d.headline}</h2><p class="lead-serif">${d.intro}</p>${p.status==='selling'||p.status==='soon'?`<a class="btn" href="contact.html?project=${encodeURIComponent(p.name)}">Enquire</a>`:`<a class="btn" href="contact.html">Contact our team</a>`}</div>
+      </section>
+      ${media(d.lead)}
+      ${d.sections.map(s=>`<section class="pj-sec"><h3>${s.h}</h3><p class="lead-serif">${s.p}</p></section>${media(s.media)}`).join('')}
+      <section class="pj-more"><div class="pj-more-h"><h2>Projects</h2><div class="pj-arrows"><button type="button" aria-label="Previous" data-d="-1">&larr;</button><button type="button" aria-label="Next" data-d="1">&rarr;</button></div></div>
+        <div class="pj-track" id="pjtrack">${others.map(tileHTML).join('')}</div></section>`;
+      const tr=document.getElementById('pjtrack');
+      pj.querySelectorAll('.pj-arrows button').forEach(b=>b.onclick=()=>tr.scrollBy({left:+b.dataset.d*tr.clientWidth*.8,behavior:'smooth'}));
+    }
+  }
   const grid=document.getElementById('grid');
   if(grid){
     function render(){
       if(!PROJECTS.length){grid.outerHTML='<p class="empty">New projects will be announced here soon.</p>';return}
-      grid.innerHTML=PROJECTS.map(p=>`<a class="tile" id="${p.slug}" href="contact.html?project=${encodeURIComponent(p.name)}"><div class="ph">${p.image?`<img src="${p.image}" alt="${p.name}, ${p.suburb||''}" loading="lazy">`:art(p.type||'apartments',PROJECTS.indexOf(p)+1,'day')}<span class="view">ENQUIRE</span></div><h3>${p.name}${p.suburb?', '+p.suburb:''}</h3></a>`).join('');
+      grid.innerHTML=PROJECTS.map(tileHTML).join('');
     }
     window.renderProjects=render;
     render();
