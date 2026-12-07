@@ -19,7 +19,7 @@ window.PROJECTS = [
   { slug:'cascadia', name:'Cascadia', suburb:'Calderwood Valley', status:'selling', type:'land', image:'img/cascadia.jpg',
     description:['Shawood by Sekisui House at Cascadia, Calderwood Valley. Architecturally crafted homes and elevated land lots with escarpment-to-ocean views, surrounded by parks, reserves and tree-lined walks.'] },
   { slug:'elevation-77', name:'Elevation 77', suburb:'Shellharbour City Centre', status:'sold', type:'apartments', image:'img/elevation-77.jpg',
-    description:['A landmark mixed-use tower in the heart of Shellharbour City Centre. Over 50 apartments sold off the plan, premium residences above an activated ground-floor retail precinct.','Eight storeys, 50 homes. Practical completion achieved December 2022, with secure basement parking, lift access and ground-floor retail tenancies.'] },
+    description:['A landmark mixed-use tower in the heart of Shellharbour City Centre. Over 50 apartments sold off the plan, premium residences above an activated ground-floor retail precinct.','Eight storeys, 70 homes. Practical completion achieved December 2022, with secure basement parking, lift access and ground-floor retail tenancies.'] },
   { slug:'bluewater', name:'Bluewater', suburb:'Kiama', status:'sold', type:'apartments', image:'img/bluewater.jpg',
     description:['A boutique coastal apartment building capturing panoramic ocean and harbour views across Kiama\u2019s iconic blowhole headland. 23 residences designed for the discerning coastal buyer.','Full-width glazing and north-facing terraces open every residence to the sea. Sold out in March 2021, completed November 2022.'] },
   { slug:'greenacre', name:'Greenacre', suburb:'Wollongong', status:'managed', type:'duplex', image:'img/greenacre.jpg',
@@ -132,7 +132,7 @@ window.PAGES = {
   ]},
  'elevation-77': { address:'77 Shellharbour Road, Shellharbour City Centre NSW', category:'Multi-Level Residential', price:'Sold over 50 off the plan',
   hero:'img/elevation-77.jpg', headline:'A landmark mixed-use tower in the heart of Shellharbour City Centre.',
-  intro:'Eight storeys, 50 homes. Premium residences above an activated ground-floor retail precinct, with secure basement parking and lift access. Practical completion was achieved in December 2022.',
+  intro:'Eight storeys, 70 homes. Premium residences above an activated ground-floor retail precinct, with secure basement parking and lift access. Practical completion was achieved in December 2022.',
   lead:{layout:'full', imgs:['img/elevation-77/6.jpg']},
   sections:[
    {h:'Life at Elevation 77', p:'Life at Elevation 77 is defined by the moments between. Morning coffee from the café below, evenings on your balcony as the sun drops behind the escarpment, weekends spent walking to the lake or the village without once touching your car. This is urban living on the Illawarra coast: unhurried, elevated, and entirely your own.', media:{layout:'pair', imgs:['img/elevation-77/2.jpg','img/elevation-77/3.jpg']}},
