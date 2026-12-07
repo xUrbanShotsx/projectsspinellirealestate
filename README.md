@@ -1,7 +1,7 @@
 # Spinelli Real Estate — Projects Division
 
-Static website (HTML/CSS/JS, no build step). Open `index.html` or serve the folder, e.g. `python3 -m http.server`.
+Static project-marketing site (HTML/CSS/JS, no build step).
 
-- `js/data.js` — project data and generated placeholder illustrations. Replace with real projects and photography.
-- `js/site.js` — shared header/footer, filters, project detail rendering.
-- Enquiry forms are front-end only; connect to a form backend before launch.
+**All content lives in `js/data.js`**: contact details, offices, hero image and the list of projects being marketed. Empty fields are hidden; with no projects the page shows a "coming soon" message. Add project photos under `img/` and reference them with `image`.
+
+Enquiry forms are front-end only; connect a form backend before launch.
