@@ -1,28 +1,28 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Spinelli Real Estate — Project Marketing | Illawarra & South Coast</title><meta name="description" content="Specialist project marketing and off-the-plan sales for residential and mixed-use developments across the Illawarra and South Coast of NSW."><link rel="canonical" href="https://projects.spinellirealestate.com.au/"><meta property="og:type" content="website"><meta property="og:site_name" content="Spinelli Real Estate Projects"><meta property="og:title" content="Spinelli Real Estate — Project Marketing | Illawarra & South Coast"><meta property="og:description" content="Specialist project marketing and off-the-plan sales for residential and mixed-use developments across the Illawarra and South Coast of NSW."><meta property="og:url" content="https://projects.spinellirealestate.com.au/"><meta property="og:image" content="https://projects.spinellirealestate.com.au/img/elevation-77.jpg"><meta property="og:locale" content="en_AU"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "RealEstateAgent", "name": "Spinelli Real Estate Projects", "url": "https://projects.spinellirealestate.com.au/", "logo": "https://projects.spinellirealestate.com.au/img/brand/monogram-black.png", "image": "https://projects.spinellirealestate.com.au/img/elevation-77.jpg", "telephone": "+61242960047", "email": "projects@spinellire.com", "address": {"@type": "PostalAddress", "addressLocality": "Shellharbour City Centre", "addressRegion": "NSW", "postalCode": "2529", "addressCountry": "AU"}, "areaServed": ["Illawarra", "South Coast NSW", "Shellharbour", "Kiama", "Wollongong"], "description": "Specialist project marketing and off-the-plan sales for residential and mixed-use developments."}</script><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Source+Serif+4:wght@400&display=swap" rel="stylesheet"><link rel="stylesheet" href="css/style.css"></head><body id="top" data-page="home">
 <main>
-<section class="slides" id="slides" aria-label="Featured projects"></section>
-<section class="intro" id="intro"><h2>Project marketing</h2><div>
-<p class="lead-serif">Specialist project marketing for residential and mixed-use developments across the Illawarra and South Coast.</p>
-<a class="btn solid" href="projects.html">View projects</a></div></section>
+<div class="home-hero-wrap"><section class="slides" id="slides" aria-label="Featured projects"></section></div>
+<div class="divider"><a href="#intro" aria-label="Scroll"></a></div>
+<section class="intro" id="intro"><p class="big">Specialist project marketing for residential and mixed-use developments across the Illawarra and South Coast.</p><a class="btn" href="projects.html">View projects</a></section>
 <div class="sec-h"><h2>Projects</h2><a href="projects.html">All projects</a></div>
-<div class="grid three" id="featured"></div>
+<div class="feat" id="featured"></div>
 <div class="sec-h"><h2>Services</h2><a href="services.html">All services</a></div>
-<div class="sv-intro muted"><p>Eight services across four stages, from the first feasibility conversation to keys in hand.</p></div>
+<div class="sv-intro"><p>Eight services across four stages, from the first feasibility conversation to keys in hand.</p></div>
 <div class="phases" id="phases"></div>
-<section class="cta"><h2>Considering a project, or looking to buy?</h2><div class="r"><p id="ctaline"></p><a class="btn solid" href="contact.html">Get in touch</a></div></section>
+<section class="cta"><h2>Considering a project, or looking to buy?</h2><p id="ctaline"></p><a class="btn solid" href="contact.html">Get in touch</a></section>
 </main>
 <script src="js/art.js"></script><script src="js/data.js"></script><script src="js/site.js"></script>
 <script>
 (function(){
   var P=PROJECTS.filter(function(p){return p.image});
   var sl=document.getElementById('slides');
-  sl.innerHTML=P.map(function(p,i){return '<a class="s'+(i?'':' on')+'" href="project.html?p='+p.slug+'"><img src="'+p.image+'" alt="'+p.name+'"></a>'}).join('')+
+  sl.innerHTML=P.map(function(p,i){return '<a class="s'+(i?'':' on')+'" href="contact.html?project='+encodeURIComponent(p.name)+'"><img src="'+p.image+'" alt="'+p.name+'"></a>'}).join('')+
    '<div class="cap"><div><h1 id="cn"></h1><small id="cs"></small></div><div class="dots">'+P.map(function(_,i){return '<button aria-label="Slide '+(i+1)+'" data-i="'+i+'"></button>'}).join('')+'</div></div>';
   var s=sl.querySelectorAll('.s'),d=sl.querySelectorAll('.dots button'),i=0,t;
   function go(n){i=(n+P.length)%P.length;s.forEach(function(e,k){e.classList.toggle('on',k===i)});d.forEach(function(e,k){e.classList.toggle('on',k===i)});
     document.getElementById('cn').textContent=P[i].name;document.getElementById('cs').textContent=[P[i].suburb,STATUSES[P[i].status]].filter(Boolean).join(' · ')}
   function run(){clearInterval(t);if(P.length>1&&!matchMedia('(prefers-reduced-motion:reduce)').matches)t=setInterval(function(){go(i+1)},6000)}
   d.forEach(function(b){b.onclick=function(){go(+b.dataset.i);run()}});go(0);run();
+  document.getElementById('featured').innerHTML=P.slice(0,3).map(function(p){return '<a href="contact.html?project='+encodeURIComponent(p.name)+'"><div class="ph"><img src="'+p.image+'" alt="'+p.name+'"></div><h3>'+p.name+'</h3><small>'+[p.suburb,TYPES[p.type]].filter(Boolean).join(' · ')+'</small><em>'+STATUSES[p.status]+'</em></a>'}).join('');
   var order=['Plan','Launch','Sell','Settle'];
   document.getElementById('phases').innerHTML=order.map(function(ph){
     var items=SERVICES.map(function(x,i){return [x,i]}).filter(function(p){return p[0].phase===ph});
