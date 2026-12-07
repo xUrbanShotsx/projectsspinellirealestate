@@ -244,4 +244,5 @@ body[data-page="projects"]{--pad:20px}
 .site-footer{border-top:1px solid #000;margin-top:60px}
 .ft-grid{padding-top:50px}
 
-.tile h3{color:#5dc2e6}
+.tile h3{color:#000;transition:color .3s}
+.tile:hover h3,.tile:focus-visible h3{color:#5dc2e6}
