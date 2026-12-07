@@ -246,3 +246,19 @@ body[data-page="projects"]{--pad:20px}
 
 .tile h3{color:#000;transition:color .3s}
 .tile:hover h3,.tile:focus-visible h3{color:#5dc2e6}
+
+/* homepage services: 8 equal cards */
+.svc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;padding:0 var(--pad)}
+.svc-card{display:flex;flex-direction:column;justify-content:space-between;gap:48px;min-height:300px;padding:22px 22px 24px;border:1px solid #000;background:#fff;color:#000;transition:background .3s,color .3s}
+.svc-card .top{display:flex;justify-content:space-between;align-items:baseline;font-size:11px;letter-spacing:.12em;text-transform:uppercase}
+.svc-card .top i{font-style:normal}
+.svc-card .top em{font-style:normal;color:var(--muted);transition:color .3s}
+.svc-card b{display:block;font-weight:600;text-transform:uppercase;font-size:21px;line-height:1.05;letter-spacing:0;margin-bottom:12px;font-family:var(--sans)}
+.svc-card span{display:block;font-size:13px;line-height:1.45;color:var(--muted);transition:color .3s}
+.svc-card:hover,.svc-card:focus-visible{background:#000;color:#fff}
+.svc-card:hover .top em,.svc-card:hover span{color:#bbb}
+@media(max-width:1100px){.svc-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.svc-grid{grid-template-columns:1fr}.svc-card{min-height:0;gap:30px}}
+:root{--pad:12px}
+.sv-intro{margin:0;padding:24px 12px 28px}
+.svc-grid{padding:0 12px}
