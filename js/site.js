@@ -4,7 +4,7 @@
   const initial=(S.name||'S').trim()[0]+'.';
   document.head.insertAdjacentHTML('beforeend','<link rel="icon" type="image/png" href="img/brand/favicon.png">');
   document.body.insertAdjacentHTML('afterbegin',`<header class="site-header"><div class="in">
-    <a class="logo" href="index.html" aria-label="${S.name}"><img class="mono" src="img/brand/monogram-ink.png" alt="Spinelli"></a>
+    <a class="logo" href="index.html" aria-label="${S.name}"><img class="mono" src="img/brand/monogram-ink.png" alt="Spinelli"><span>Project Marketing</span></a>
     <button class="burger" aria-label="Menu"><i></i><i></i></button>
     <ul class="nav">${NAV.map(n=>`<li><a href="${n[0]}" class="${page===n[2]?'on':''}">${n[1]}</a></li>`).join('')}</ul></div></header>`);
   const off=(S.offices||[]).map(o=>`<div><strong>${o.name||''}</strong>${(o.address||[]).map(l=>`<p>${l}</p>`).join('')}${o.phone?`<p>${o.phone}</p>`:''}${o.email?`<p>${o.email}</p>`:''}</div>`).join('');
