@@ -331,7 +331,7 @@ body[data-page="project"]{--pad:20px}
 .reach-stats dd{font-size:clamp(34px,4vw,56px);font-weight:600;line-height:1;letter-spacing:-.01em}
 .reach-stats dt{margin-top:14px;font-size:13px;text-transform:uppercase;letter-spacing:.04em}
 .reach-map{display:block;width:100%;height:auto}
-.reach-map text{fill:#fff;font:600 7px var(--sans);letter-spacing:.08em;text-transform:uppercase;pointer-events:none;transition:opacity .3s}
+.reach-map text{fill:#fff;font:600 10px var(--sans);letter-spacing:.08em;text-transform:uppercase;pointer-events:none;transition:opacity .3s}
 .reach-map .ring{fill:none;stroke:#fff;stroke-opacity:.7;transform-box:fill-box;transform-origin:center;animation:ping 2.4s ease-out infinite}
 @keyframes ping{from{transform:scale(.5);opacity:1}to{transform:scale(2.2);opacity:0}}
 .reach-map .arc{fill:none;stroke:#fff;stroke-opacity:.35;stroke-width:.6;transition:stroke-opacity .3s,stroke-width .3s,stroke .3s}
@@ -351,5 +351,5 @@ body[data-page="project"]{--pad:20px}
 .reach-chips{position:absolute;z-index:2;left:0;right:0;bottom:clamp(16px,2.5vw,36px);display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0 clamp(20px,6vw,110px);max-width:70%}
 .reach-chips button{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:20px;padding:6px 14px;font:500 12px var(--sans);letter-spacing:.06em;text-transform:uppercase;cursor:pointer;transition:background .2s,border-color .2s,color .2s}
 .reach-chips button:hover,.reach-chips button.active{background:#5dc2e6;border-color:#5dc2e6;color:#000}
-@media(max-width:800px){.reach-in{position:static;grid-template-columns:1fr;padding:48px var(--pad) 24px}.reach-stats{justify-self:stretch}.reach-chips{position:static;max-width:none;padding:8px var(--pad) 36px}.reach-map text{font-size:9px}}}
+@media(max-width:800px){.reach-in{position:static;grid-template-columns:1fr;padding:48px var(--pad) 24px}.reach-stats{justify-self:stretch}.reach-chips{position:static;max-width:none;padding:8px var(--pad) 36px}.reach-map text{font-size:13px}}}
 @media(prefers-reduced-motion:reduce){.reach-map .ring{animation:none}.reach-map .dot{display:none}.reach.armed.in .arc{animation-duration:.01s}}

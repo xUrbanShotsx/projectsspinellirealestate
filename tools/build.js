@@ -90,27 +90,27 @@ const trunc=(s,n=158)=>s.length<=n?s:s.slice(0,n-1).replace(/\s+\S*$/,'')+'…';
 
 /* ---------- reach map (world land from Natural Earth, equirectangular) ---------- */
 function reachSection(){
-  const land=JSON.parse(fs.readFileSync(path.join(__dirname,'land.json'),'utf8'));
-  const K=1000/360,X=lon=>(lon+180)*K,Y=lat=>(80-lat)*K,H=Math.round((80+58)*K);
-  let d='';const rings=[];
-  land.features.forEach(f=>{const g=f.geometry;(g.type==='Polygon'?[g.coordinates]:g.coordinates).forEach(poly=>poly.forEach(r=>rings.push(r)))});
-  rings.forEach(r=>{if(r.every(p=>p[1]<-58))return;d+='M'+r.map(p=>X(p[0]).toFixed(1)+','+Math.max(0,Y(Math.max(p[1],-58))).toFixed(1)).join('L')+'Z'});
+  const land=JSON.parse(fs.readFileSync(path.join(__dirname,'au.json'),'utf8'));
+  /* Australia only: equirectangular with cos(lat) correction; map sits on the right, leaving room for text */
+  const SX=21.4,SY=24,X=lon=>(lon-112)*SX,Y=lat=>(-10-lat)*SY+90,W=1700,H=950,X0=-640;
+  let d='';
+  land.forEach(poly=>{const r=poly[0];if(r.every(p=>p[0]<126&&p[1]>-11))return;d+='M'+r.map(p=>X(p[0]).toFixed(1)+','+Y(p[1]).toFixed(1)).join('L')+'Z'});
   const hx=X(150.87),hy=Y(-34.58),M=ctx.REACH.markets,places=[...new Set(PROJECTS.map(p=>p.suburb))];
   const slug=n=>n.toLowerCase().replace(/\W+/g,'-');
   const arcs=M.map((m,i)=>{const x=X(m.lon),y=Y(m.lat),dist=Math.hypot(hx-x,hy-y),cx=(hx+x)/2,cy=Math.min(hy,y)-dist*.28;
     return {m,i,x,y,dpath:`M${hx.toFixed(1)},${hy.toFixed(1)} Q${cx.toFixed(1)},${cy.toFixed(1)} ${x.toFixed(1)},${y.toFixed(1)}`}});
   const lab=(a)=>{const o={t:[0,-8,'middle'],b:[0,14,'middle'],l:[-8,3,'end'],r:[8,3,'start']}[a.m.side||'t'];return `<text x="${(a.x+o[0]).toFixed(1)}" y="${(a.y+o[1]).toFixed(1)}" text-anchor="${o[2]}">${esc(a.m.name)}</text>`};
-  const stats=[[PROJECTS.length,'Projects marketed'],[M.length,'Countries connected'],[places.length,'Local project locations']];
+  const stats=[[PROJECTS.length,'Projects marketed'],[M.length,'Cities connected'],[places.length,'Local project locations']];
   return `<section class="reach" id="reach" aria-labelledby="reach-h"><div class="reach-in">
-<h2 id="reach-h" class="reach-lead">Our database connects Shellharbour to buyers and agents in ${M.length} countries, so every project is seen well beyond the Illawarra.</h2>
+<h2 id="reach-h" class="reach-lead">Our database connects Shellharbour to buyers and agents in ${M.length} cities across Australia, so every project is seen well beyond the Illawarra.</h2>
 <dl class="reach-stats">${stats.map(s=>`<div><dt>${s[1]}</dt><dd>${s[0]}</dd></div>`).join('')}</dl></div>
-<svg class="reach-map" viewBox="0 -110 1000 ${H+110}" role="group" aria-label="World map showing the Spinelli Real Estate Projects database connected from the Illawarra, Australia to ${M.length} countries"><defs><linearGradient id="rg" x1="0" x2="1"><stop offset="0" stop-color="#5dc2e6" stop-opacity=".5"/><stop offset="1" stop-color="#5dc2e6" stop-opacity=".16"/></linearGradient></defs>
+<svg class="reach-map" viewBox="${X0} 0 ${W} ${H}" role="group" aria-label="Map of Australia showing the Spinelli Real Estate Projects database connected from the Illawarra to ${M.length} cities"><defs><linearGradient id="rg" x1="0" x2="1"><stop offset="0" stop-color="#5dc2e6" stop-opacity=".5"/><stop offset="1" stop-color="#5dc2e6" stop-opacity=".16"/></linearGradient></defs>
 <path d="${d}" fill="url(#rg)"/>
 ${arcs.map(a=>`<path id="arc-${slug(a.m.name)}" class="arc" data-m="${slug(a.m.name)}" style="--i:${a.i}" pathLength="1" d="${a.dpath}"/>`).join('')}
-${arcs.map(a=>`<circle class="dot" data-m="${slug(a.m.name)}" r="1.8"><animateMotion dur="${(3.2+a.i*.37).toFixed(1)}s" begin="${(a.i*.3).toFixed(1)}s" repeatCount="indefinite"><mpath href="#arc-${slug(a.m.name)}"/></animateMotion></circle>`).join('')}
-${arcs.map(a=>`<g class="node" data-m="${slug(a.m.name)}" tabindex="0" role="button" aria-label="${esc(a.m.name)}"><circle class="hit" cx="${a.x.toFixed(1)}" cy="${a.y.toFixed(1)}" r="9"/><circle class="pt" cx="${a.x.toFixed(1)}" cy="${a.y.toFixed(1)}" r="2.6"/>${lab(a)}</g>`).join('')}
+${arcs.map(a=>`<circle class="dot" data-m="${slug(a.m.name)}" r="2.4"><animateMotion dur="${(3.2+a.i*.37).toFixed(1)}s" begin="${(a.i*.3).toFixed(1)}s" repeatCount="indefinite"><mpath href="#arc-${slug(a.m.name)}"/></animateMotion></circle>`).join('')}
+${arcs.map(a=>`<g class="node" data-m="${slug(a.m.name)}" tabindex="0" role="button" aria-label="${esc(a.m.name)}"><circle class="hit" cx="${a.x.toFixed(1)}" cy="${a.y.toFixed(1)}" r="9"/><circle class="pt" cx="${a.x.toFixed(1)}" cy="${a.y.toFixed(1)}" r="3.4"/>${lab(a)}</g>`).join('')}
 <g class="pin"><circle cx="${hx.toFixed(1)}" cy="${hy.toFixed(1)}" r="9" class="ring"/><circle cx="${hx.toFixed(1)}" cy="${hy.toFixed(1)}" r="4" fill="#fff"/><text x="${(hx+8).toFixed(1)}" y="${(hy+12).toFixed(1)}" text-anchor="middle">Illawarra, NSW</text></g></svg>
-<ul class="reach-chips" aria-label="Countries">${arcs.map(a=>`<li><button type="button" data-m="${slug(a.m.name)}">${esc(a.m.name)}</button></li>`).join('')}</ul></section>`;
+<ul class="reach-chips" aria-label="Cities">${arcs.map(a=>`<li><button type="button" data-m="${slug(a.m.name)}">${esc(a.m.name)}</button></li>`).join('')}</ul></section>`;
 }
 
 /* ---------- home ---------- */
