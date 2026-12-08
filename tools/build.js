@@ -104,7 +104,7 @@ function reachSection(){
   return `<section class="reach" id="reach" aria-labelledby="reach-h"><div class="reach-in">
 <h2 id="reach-h" class="reach-lead">Our database connects Shellharbour to buyers and agents in ${M.length} countries, so every project is seen well beyond the Illawarra.</h2>
 <dl class="reach-stats">${stats.map(s=>`<div><dt>${s[1]}</dt><dd>${s[0]}</dd></div>`).join('')}</dl></div>
-<svg class="reach-map" viewBox="0 0 1000 ${H}" role="group" aria-label="World map showing the Spinelli Real Estate Projects database connected from the Illawarra, Australia to ${M.length} countries"><defs><linearGradient id="rg" x1="0" x2="1"><stop offset="0" stop-color="#5dc2e6" stop-opacity=".5"/><stop offset="1" stop-color="#5dc2e6" stop-opacity=".16"/></linearGradient></defs>
+<svg class="reach-map" viewBox="0 -110 1000 ${H+110}" role="group" aria-label="World map showing the Spinelli Real Estate Projects database connected from the Illawarra, Australia to ${M.length} countries"><defs><linearGradient id="rg" x1="0" x2="1"><stop offset="0" stop-color="#5dc2e6" stop-opacity=".5"/><stop offset="1" stop-color="#5dc2e6" stop-opacity=".16"/></linearGradient></defs>
 <path d="${d}" fill="url(#rg)"/>
 ${arcs.map(a=>`<path id="arc-${slug(a.m.name)}" class="arc" data-m="${slug(a.m.name)}" style="--i:${a.i}" pathLength="1" d="${a.dpath}"/>`).join('')}
 ${arcs.map(a=>`<circle class="dot" data-m="${slug(a.m.name)}" r="1.8"><animateMotion dur="${(3.2+a.i*.37).toFixed(1)}s" begin="${(a.i*.3).toFixed(1)}s" repeatCount="indefinite"><mpath href="#arc-${slug(a.m.name)}"/></animateMotion></circle>`).join('')}
