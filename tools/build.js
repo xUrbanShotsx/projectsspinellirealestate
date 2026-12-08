@@ -92,20 +92,25 @@ const trunc=(s,n=158)=>s.length<=n?s:s.slice(0,n-1).replace(/\s+\S*$/,'')+'…';
 function reachSection(){
   const land=JSON.parse(fs.readFileSync(path.join(__dirname,'land.json'),'utf8'));
   const K=1000/360,X=lon=>(lon+180)*K,Y=lat=>(80-lat)*K,H=Math.round((80+58)*K);
-  let d='';
-  const rings=[];
+  let d='';const rings=[];
   land.features.forEach(f=>{const g=f.geometry;(g.type==='Polygon'?[g.coordinates]:g.coordinates).forEach(poly=>poly.forEach(r=>rings.push(r)))});
   rings.forEach(r=>{if(r.every(p=>p[1]<-58))return;d+='M'+r.map(p=>X(p[0]).toFixed(1)+','+Math.max(0,Y(Math.max(p[1],-58))).toFixed(1)).join('L')+'Z'});
-  const hub=[150.87,-34.58],hx=X(hub[0]).toFixed(1),hy=Y(hub[1]).toFixed(1);
-  const places=[...new Set(PROJECTS.map(p=>p.suburb))];
-  const stats=[[PROJECTS.length,'Projects marketed'],[places.length,'Locations'],[PROJECTS.filter(p=>p.status==='sold').length,'Sold out']];
-  return `<section class="reach" aria-labelledby="reach-h"><div class="reach-in">
-<h2 id="reach-h" class="reach-lead">Our reach spans the Illawarra and South Coast, from ${esc(places[0])} to ${esc(places[places.length-1])}, with every project marketed locally from Shellharbour City Centre.</h2>
+  const hx=X(150.87),hy=Y(-34.58),M=ctx.REACH.markets,places=[...new Set(PROJECTS.map(p=>p.suburb))];
+  const slug=n=>n.toLowerCase().replace(/\W+/g,'-');
+  const arcs=M.map((m,i)=>{const x=X(m.lon),y=Y(m.lat),dist=Math.hypot(hx-x,hy-y),cx=(hx+x)/2,cy=Math.min(hy,y)-dist*.28;
+    return {m,i,x,y,dpath:`M${hx.toFixed(1)},${hy.toFixed(1)} Q${cx.toFixed(1)},${cy.toFixed(1)} ${x.toFixed(1)},${y.toFixed(1)}`}});
+  const lab=(a)=>{const o={t:[0,-8,'middle'],b:[0,14,'middle'],l:[-8,3,'end'],r:[8,3,'start']}[a.m.side||'t'];return `<text x="${(a.x+o[0]).toFixed(1)}" y="${(a.y+o[1]).toFixed(1)}" text-anchor="${o[2]}">${esc(a.m.name)}</text>`};
+  const stats=[[PROJECTS.length,'Projects marketed'],[M.length,'Countries connected'],[places.length,'Local project locations']];
+  return `<section class="reach" id="reach" aria-labelledby="reach-h"><div class="reach-in">
+<h2 id="reach-h" class="reach-lead">Our database connects Shellharbour to buyers and agents in ${M.length} countries, so every project is seen well beyond the Illawarra.</h2>
 <dl class="reach-stats">${stats.map(s=>`<div><dt>${s[1]}</dt><dd>${s[0]}</dd></div>`).join('')}</dl></div>
-<svg class="reach-map" viewBox="0 0 1000 ${H}" role="img" aria-label="World map with Spinelli Real Estate Projects based in the Illawarra, New South Wales, Australia"><defs><linearGradient id="rg" x1="0" x2="1"><stop offset="0" stop-color="#5dc2e6" stop-opacity=".55"/><stop offset="1" stop-color="#5dc2e6" stop-opacity=".14"/></linearGradient></defs>
+<svg class="reach-map" viewBox="0 0 1000 ${H}" role="group" aria-label="World map showing the Spinelli Real Estate Projects database connected from the Illawarra, Australia to ${M.length} countries"><defs><linearGradient id="rg" x1="0" x2="1"><stop offset="0" stop-color="#5dc2e6" stop-opacity=".5"/><stop offset="1" stop-color="#5dc2e6" stop-opacity=".16"/></linearGradient></defs>
 <path d="${d}" fill="url(#rg)"/>
-<g class="pin"><circle cx="${hx}" cy="${hy}" r="9" class="ring"/><circle cx="${hx}" cy="${hy}" r="4" fill="#fff"/><text x="${hx-14}" y="${+hy+4}" text-anchor="end">Illawarra, NSW</text></g></svg>
-<ul class="sr-only">${places.map(p=>`<li>${esc(p)}</li>`).join('')}</ul></section>`;
+${arcs.map(a=>`<path id="arc-${slug(a.m.name)}" class="arc" data-m="${slug(a.m.name)}" style="--i:${a.i}" pathLength="1" d="${a.dpath}"/>`).join('')}
+${arcs.map(a=>`<circle class="dot" data-m="${slug(a.m.name)}" r="1.8"><animateMotion dur="${(3.2+a.i*.37).toFixed(1)}s" begin="${(a.i*.3).toFixed(1)}s" repeatCount="indefinite"><mpath href="#arc-${slug(a.m.name)}"/></animateMotion></circle>`).join('')}
+${arcs.map(a=>`<g class="node" data-m="${slug(a.m.name)}" tabindex="0" role="button" aria-label="${esc(a.m.name)}"><circle class="hit" cx="${a.x.toFixed(1)}" cy="${a.y.toFixed(1)}" r="9"/><circle class="pt" cx="${a.x.toFixed(1)}" cy="${a.y.toFixed(1)}" r="2.6"/>${lab(a)}</g>`).join('')}
+<g class="pin"><circle cx="${hx.toFixed(1)}" cy="${hy.toFixed(1)}" r="9" class="ring"/><circle cx="${hx.toFixed(1)}" cy="${hy.toFixed(1)}" r="4" fill="#fff"/><text x="${(hx+8).toFixed(1)}" y="${(hy+12).toFixed(1)}" text-anchor="middle">Illawarra, NSW</text></g></svg>
+<ul class="reach-chips" aria-label="Countries">${arcs.map(a=>`<li><button type="button" data-m="${slug(a.m.name)}">${esc(a.m.name)}</button></li>`).join('')}</ul></section>`;
 }
 
 /* ---------- home ---------- */
@@ -117,13 +122,13 @@ function reachSection(){
   const feat=P.slice(0,3).map(p=>`<a href="/projects/${p.slug}"><div class="ph">${img(p.image,`${p.name}, ${p.suburb}`,{sizes:'(max-width:800px) 100vw,33vw'})}</div><h3>${esc(p.name)}</h3><small>${esc([p.suburb,TYPES[p.type]].filter(Boolean).join(' · '))}</small><em>${esc(STATUSES[p.status])}</em></a>`).join('');
   const ph=SERVICES.map((x,i)=>`<a class="svc-card" href="/services"><div class="top"><i>0${i+1}</i><em>${esc(x.phase)}</em></div><div class="bot"><b>${esc(x.title)}</b><span>${esc(x.short)}</span></div></a>`).join('');
   const loc='Current and recent campaigns include '+PROJECTS.map(p=>`${p.name} in ${p.suburb}`).join(', ').replace(/, ([^,]*)$/,' and $1')+'.';
-  b=b.replace('<!--SLIDES-->',slides).replace('<!--FEATURED-->',feat).replace('<!--PHASES-->',ph).replace('<!--REACH-->',reachSection()).replace('<!--LOCATIONS-->',esc(loc)).replace('<!--CTALINE-->',`<a href="mailto:${SITE.email}">${esc(SITE.email)}</a>  ·  <a href="tel:${tel}">${esc(SITE.phone)}</a>`);
+  b=b.replace('<!--SLIDES-->',slides).replace('<!--FEATURED-->',feat).replace('<!--REACH-->',reachSection()).replace('<!--LOCATIONS-->',esc(loc)).replace('<!--CTALINE-->',`<a href="mailto:${SITE.email}">${esc(SITE.email)}</a>  ·  <a href="tel:${tel}">${esc(SITE.phone)}</a>`);
   b=b.replace('<main>','<main><h1 class="sr-only">Spinelli Real Estate Projects: project marketing and off-the-plan sales across the Illawarra and South Coast</h1>');
   finish({file:'index.html',page:'home',path:'/',
     title:'Project Marketing & Off-the-Plan Sales, Illawarra & South Coast | Spinelli Real Estate',
     desc:'Spinelli Real Estate Projects Division markets residential and mixed-use developments across the Illawarra and South Coast: apartments, duplexes, townhouses and land in Shellharbour, Kiama, Wollongong and Calderwood.',
     og:'img/og/site.jpg',ogAlt:'Elevation 77, Shellharbour City Centre',preload:preload(P[0].image),
-    ld:[{'@type':'WebPage','@id':URL_+'/#webpage',url:URL_+'/',name:'Spinelli Real Estate Projects',isPartOf:{'@id':URL_+'/#website'},about:{'@id':URL_+'/#org'},inLanguage:'en-AU'}]},b,'<script src="/js/home.js" defer></script>');
+    ld:[{'@type':'WebPage','@id':URL_+'/#webpage',url:URL_+'/',name:'Spinelli Real Estate Projects',isPartOf:{'@id':URL_+'/#website'},about:{'@id':URL_+'/#org'},inLanguage:'en-AU'}]},b,'<script src="/js/home.js" defer></script><script src="/js/reach.js" defer></script>');
 }
 
 /* ---------- projects index ---------- */

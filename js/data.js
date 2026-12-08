@@ -156,3 +156,12 @@ window.PAGES = {
    {h:'The Residence', p:'Greenacre places you at the heart of this, on a tree-lined street where the pace slows and the city noise fades, but everything you need is still within reach. This is Wollongong living at its most considered.', media:{layout:'pair', imgs:['img/greenacre/4.webp','img/greenacre/5.webp']}}
   ]}
 };
+
+/* Reach map: countries our database connects to. EDIT THIS LIST to match reality.
+   side = where the label sits relative to the pin: t, b, l, r */
+window.REACH = { markets: [
+  {name:'China',lat:39.9,lon:116.4,side:'t'},{name:'Hong Kong',lat:22.3,lon:114.2,side:'l'},{name:'Taiwan',lat:25.0,lon:121.5,side:'t'},
+  {name:'Korea',lat:37.6,lon:127.0,side:'t'},{name:'Japan',lat:35.7,lon:139.7,side:'r'},{name:'Thailand',lat:13.8,lon:100.5,side:'l'},
+  {name:'Vietnam',lat:10.8,lon:106.7,side:'t'},{name:'Malaysia',lat:3.1,lon:101.7,side:'l'},{name:'Indonesia',lat:-6.2,lon:106.8,side:'b'},
+  {name:'Spain',lat:40.4,lon:-3.7,side:'t'},{name:'Colombia',lat:4.7,lon:-74.1,side:'t'}
+] };
