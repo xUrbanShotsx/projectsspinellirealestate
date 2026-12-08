@@ -350,3 +350,8 @@ body[data-page="project"]{--pad:20px}
 .reach-map .node:focus-visible .pt{stroke:#5dc2e6;stroke-width:2}
 @media(max-width:800px){.reach-in{position:static;grid-template-columns:1fr;padding:48px var(--pad) 24px}.reach-stats{justify-self:stretch}.reach-map text{font-size:13px}}}
 @media(prefers-reduced-motion:reduce){.reach-map .ring{animation:none}.reach-map .dot{display:none}.reach.armed.in .arc{animation-duration:.01s}}
+
+/* contact form extras */
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+#contactform .ok.err{color:#b00020}
+#contactform button:disabled{opacity:.6;cursor:wait}
