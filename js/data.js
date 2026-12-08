@@ -5,9 +5,9 @@
 window.SITE = {
   name: 'Spinelli Real Estate',
   tagline: 'Projects Division',
-  email: 'projects@spinellire.com',
+  email: 'adam@spinellire.com',
   phone: '02 4296 0047',
-  offices: [{ name:'Spinelli Real Estate Projects', address:['Shellharbour City Centre','NSW 2529'], phone:'02 4296 0047', email:'projects@spinellire.com' }],
+  offices: [{ name:'Spinelli Real Estate Projects', address:['Shellharbour City Centre','NSW 2529'], phone:'02 4296 0047', email:'adam@spinellire.com' }],
   heroImage: 'img/elevation-77.jpg'
 };
 
