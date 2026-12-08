@@ -159,7 +159,7 @@ ${arcs.map(a=>`<g class="node" data-m="${slug(a.m.name)}" tabindex="0" role="but
 
 /* ---------- contact ---------- */
 {
-  let b=src('contact').replace('<!--CONTACTLINES-->',`Email <a href="mailto:${SITE.email}">${esc(SITE.email)}</a> or call <a href="tel:${tel}">${esc(SITE.phone)}</a>. ${esc(SITE.name)} Projects, ${esc(o0.address.join(', '))}.`).replace(/\{\{EMAIL\}\}/g,SITE.email).replace('{{PHONE}}',esc(SITE.phone));
+  let b=src('contact').replace(/\{\{EMAIL\}\}/g,SITE.email).replace('{{PHONE}}',esc(SITE.phone));
   finish({file:'contact.html',page:'contact',path:'/contact',
     title:'Contact & Project Enquiries | Spinelli Real Estate Projects',
     desc:'Enquire about a project or talk to Spinelli Real Estate about marketing your development in the Illawarra and South Coast. Shellharbour City Centre, NSW.',
