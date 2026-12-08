@@ -109,8 +109,7 @@ function reachSection(){
 ${arcs.map(a=>`<path id="arc-${slug(a.m.name)}" class="arc" data-m="${slug(a.m.name)}" style="--i:${a.i}" pathLength="1" d="${a.dpath}"/>`).join('')}
 ${arcs.map(a=>`<circle class="dot" data-m="${slug(a.m.name)}" r="2.4"><animateMotion dur="${(3.2+a.i*.37).toFixed(1)}s" begin="${(a.i*.3).toFixed(1)}s" repeatCount="indefinite"><mpath href="#arc-${slug(a.m.name)}"/></animateMotion></circle>`).join('')}
 ${arcs.map(a=>`<g class="node" data-m="${slug(a.m.name)}" tabindex="0" role="button" aria-label="${esc(a.m.name)}"><circle class="hit" cx="${a.x.toFixed(1)}" cy="${a.y.toFixed(1)}" r="9"/><circle class="pt" cx="${a.x.toFixed(1)}" cy="${a.y.toFixed(1)}" r="3.4"/>${lab(a)}</g>`).join('')}
-<g class="pin"><circle cx="${hx.toFixed(1)}" cy="${hy.toFixed(1)}" r="9" class="ring"/><circle cx="${hx.toFixed(1)}" cy="${hy.toFixed(1)}" r="4" fill="#fff"/><text x="${(hx+8).toFixed(1)}" y="${(hy+12).toFixed(1)}" text-anchor="middle">Illawarra, NSW</text></g></svg>
-<ul class="reach-chips" aria-label="Cities">${arcs.map(a=>`<li><button type="button" data-m="${slug(a.m.name)}">${esc(a.m.name)}</button></li>`).join('')}</ul></section>`;
+<g class="pin"><circle cx="${hx.toFixed(1)}" cy="${hy.toFixed(1)}" r="9" class="ring"/><circle cx="${hx.toFixed(1)}" cy="${hy.toFixed(1)}" r="4" fill="#fff"/><text x="${(hx+8).toFixed(1)}" y="${(hy+12).toFixed(1)}" text-anchor="middle">Illawarra, NSW</text></g></svg></section>`;
 }
 
 /* ---------- home ---------- */

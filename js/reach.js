@@ -4,7 +4,7 @@
   var all=r.querySelectorAll('[data-m]'),svg=r.querySelector('.reach-map');
   function on(m){r.classList.add('has-active');all.forEach(function(e){e.classList.toggle('active',e.dataset.m===m)})}
   function off(){r.classList.remove('has-active');all.forEach(function(e){e.classList.remove('active')})}
-  r.querySelectorAll('.node,.reach-chips button').forEach(function(e){
+  r.querySelectorAll('.node').forEach(function(e){
     e.addEventListener('mouseenter',function(){on(e.dataset.m)});e.addEventListener('mouseleave',off);
     e.addEventListener('focus',function(){on(e.dataset.m)});e.addEventListener('blur',off);
     e.addEventListener('click',function(){r.classList.contains('has-active')&&e.classList.contains('active')?off():on(e.dataset.m)});
