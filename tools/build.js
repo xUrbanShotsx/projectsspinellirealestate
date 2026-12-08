@@ -115,8 +115,8 @@ ${arcs.map(a=>`<g class="node" data-m="${slug(a.m.name)}" tabindex="0" role="but
 
 function homeCta(){
   const opts=['I\u2019m considering a project','I\u2019m looking to buy','General enquiry'];
-  return `<section class="hc" aria-labelledby="hc-h"><div class="hc-l"><h2 id="hc-h">Considering a project, or looking to buy?</h2>
-<p class="lead-serif"><a href="mailto:${SITE.email}">${esc(SITE.email)}</a> \u00b7 <a href="tel:${tel}">${esc(SITE.phone)}</a></p></div>
+  return `<section class="hc" aria-labelledby="hc-h"><div class="hc-l"><h2 id="hc-h">Expect more with Spinelli Projects</h2>
+<p class="lead-serif">Are you looking for a sales and marketing partner with the experience, strategic expertise and drive to help your residential development stand out? One committed to maximising your project\u2019s success from before launch? We\u2019d love to start the conversation.</p></div>
 <form id="homeform" class="hc-f" novalidate><div class="hc-two"><input name="first" placeholder="First name*" aria-label="First name" required autocomplete="given-name"><input name="last" placeholder="Last name*" aria-label="Last name" required autocomplete="family-name"></div>
 <div class="hc-two"><input name="email" type="email" placeholder="Email address*" aria-label="Email address" required autocomplete="email"><input name="phone" type="tel" placeholder="Phone number" aria-label="Phone number" autocomplete="tel"></div>
 <div class="hc-two"><div class="dd" id="hdd"><input type="hidden" name="project" value=""><button type="button" class="dd-btn" aria-haspopup="listbox" aria-expanded="false"><span class="dd-val ph">How can we help?</span><svg width="14" height="8" viewBox="0 0 14 8" aria-hidden="true"><path d="M1 1l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button><ul class="dd-list" role="listbox" tabindex="-1">${opts.map(o=>`<li role="option" data-v="${esc(o)}" aria-selected="false">${esc(o)}</li>`).join('')}</ul></div><input name="msg" placeholder="Comments" aria-label="Comments"></div>
