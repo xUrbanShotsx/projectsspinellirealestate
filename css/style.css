@@ -407,6 +407,6 @@ body[data-page="project"]{--pad:20px}
 @media(max-width:560px){.hc-two{grid-template-columns:1fr;gap:30px}}
 .hc-f .dd{position:relative;z-index:5}
 
-/* home intro: wide boxed statement */
-.intro{max-width:none;margin:clamp(40px,5vw,70px) var(--pad) 0;border:1px solid var(--ink);padding:clamp(80px,12vw,190px) clamp(24px,8vw,140px)}
-.intro p.big{max-width:1100px;margin:0 auto;font-size:clamp(30px,4.4vw,64px);line-height:1.12}
+/* home intro: compact text block */
+.intro{max-width:none;margin:0;border:0;padding:clamp(70px,9vw,130px) var(--pad) clamp(20px,3vw,40px);text-align:center}
+.intro p.big{max-width:760px;margin:0 auto;font-size:clamp(19px,1.8vw,25px);line-height:1.4;text-align:center;text-wrap:balance}
