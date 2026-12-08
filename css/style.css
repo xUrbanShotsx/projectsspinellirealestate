@@ -323,7 +323,7 @@ body[data-page="project"]{--pad:20px}
 .contact-lines a{text-decoration:underline;text-underline-offset:3px}
 
 /* reach section */
-.reach{background:#000;color:#fff;padding:clamp(56px,7vw,100px) var(--pad) 0;overflow:hidden}
+.reach{margin-top:clamp(80px,10vw,150px);background:#000;color:#fff;padding:clamp(56px,7vw,100px) var(--pad) 0;overflow:hidden}
 .reach-in{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;max-width:1500px;margin:0 auto}
 .reach-lead{font-family:var(--sans);font-weight:600;font-size:clamp(24px,2.7vw,38px);line-height:1.12;letter-spacing:-.01em;text-transform:none;max-width:640px}
 .reach-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;align-content:start}
