@@ -112,6 +112,17 @@ ${arcs.map(a=>`<g class="node" data-m="${slug(a.m.name)}" tabindex="0" role="but
 <g class="pin"><circle cx="${hx.toFixed(1)}" cy="${hy.toFixed(1)}" r="9" class="ring"/><circle cx="${hx.toFixed(1)}" cy="${hy.toFixed(1)}" r="4" fill="#fff"/><text x="${(hx+8).toFixed(1)}" y="${(hy+12).toFixed(1)}" text-anchor="middle">Illawarra, NSW</text></g></svg></section>`;
 }
 
+
+function homeCta(){
+  const opts=['I\u2019m considering a project','I\u2019m looking to buy','General enquiry'];
+  return `<section class="hc" aria-labelledby="hc-h"><div class="hc-l"><h2 id="hc-h">Considering a project, or looking to buy?</h2>
+<p class="lead-serif"><a href="mailto:${SITE.email}">${esc(SITE.email)}</a> \u00b7 <a href="tel:${tel}">${esc(SITE.phone)}</a></p></div>
+<form id="homeform" class="hc-f" novalidate><div class="hc-two"><input name="first" placeholder="First name*" aria-label="First name" required autocomplete="given-name"><input name="last" placeholder="Last name*" aria-label="Last name" required autocomplete="family-name"></div>
+<div class="hc-two"><input name="email" type="email" placeholder="Email address*" aria-label="Email address" required autocomplete="email"><input name="phone" type="tel" placeholder="Phone number" aria-label="Phone number" autocomplete="tel"></div>
+<div class="hc-two"><div class="dd" id="hdd"><input type="hidden" name="project" value=""><button type="button" class="dd-btn" aria-haspopup="listbox" aria-expanded="false"><span class="dd-val ph">How can we help?</span><svg width="14" height="8" viewBox="0 0 14 8" aria-hidden="true"><path d="M1 1l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button><ul class="dd-list" role="listbox" tabindex="-1">${opts.map(o=>`<li role="option" data-v="${esc(o)}" aria-selected="false">${esc(o)}</li>`).join('')}</ul></div><input name="msg" placeholder="Comments" aria-label="Comments"></div>
+<input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true"><button class="btn solid hc-go" type="submit">Submit</button><div class="ok" role="status" aria-live="polite" tabindex="-1"></div></form></section>`;
+}
+
 /* ---------- home ---------- */
 {
   const P=PROJECTS.filter(p=>p.image);
@@ -121,13 +132,13 @@ ${arcs.map(a=>`<g class="node" data-m="${slug(a.m.name)}" tabindex="0" role="but
   const feat=P.slice(0,3).map(p=>`<a href="/projects/${p.slug}"><div class="ph">${img(p.image,`${p.name}, ${p.suburb}`,{sizes:'(max-width:800px) 100vw,33vw'})}</div><h3>${esc(p.name)}</h3><small>${esc([p.suburb,TYPES[p.type]].filter(Boolean).join(' · '))}</small><em>${esc(STATUSES[p.status])}</em></a>`).join('');
   const ph=SERVICES.map((x,i)=>`<a class="svc-card" href="/services"><div class="top"><i>0${i+1}</i><em>${esc(x.phase)}</em></div><div class="bot"><b>${esc(x.title)}</b><span>${esc(x.short)}</span></div></a>`).join('');
   const loc='Current and recent campaigns include '+PROJECTS.map(p=>`${p.name} in ${p.suburb}`).join(', ').replace(/, ([^,]*)$/,' and $1')+'.';
-  b=b.replace('<!--SLIDES-->',slides).replace('<!--FEATURED-->',feat).replace('<!--REACH-->',reachSection()).replace('<!--LOCATIONS-->',esc(loc)).replace('<!--CTALINE-->',`<a href="mailto:${SITE.email}">${esc(SITE.email)}</a>  ·  <a href="tel:${tel}">${esc(SITE.phone)}</a>`);
+  b=b.replace('<!--SLIDES-->',slides).replace('<!--FEATURED-->',feat).replace('<!--REACH-->',reachSection()).replace('<!--LOCATIONS-->',esc(loc)).replace('<!--HOMECTA-->',homeCta()).replace('<!--CTALINE-->',`<a href="mailto:${SITE.email}">${esc(SITE.email)}</a>  ·  <a href="tel:${tel}">${esc(SITE.phone)}</a>`);
   b=b.replace('<main>','<main><h1 class="sr-only">Spinelli Real Estate Projects: project marketing and off-the-plan sales across the Illawarra and South Coast</h1>');
   finish({file:'index.html',page:'home',path:'/',
     title:'Project Marketing & Off-the-Plan Sales, Illawarra & South Coast | Spinelli Real Estate',
     desc:'Spinelli Real Estate Projects Division markets residential and mixed-use developments across the Illawarra and South Coast: apartments, duplexes, townhouses and land in Shellharbour, Kiama, Wollongong and Calderwood.',
     og:'img/og/site.jpg',ogAlt:'Elevation 77, Shellharbour City Centre',preload:preload(P[0].image),
-    ld:[{'@type':'WebPage','@id':URL_+'/#webpage',url:URL_+'/',name:'Spinelli Real Estate Projects',isPartOf:{'@id':URL_+'/#website'},about:{'@id':URL_+'/#org'},inLanguage:'en-AU'}]},b,'<script src="/js/home.js" defer></script><script src="/js/reach.js" defer></script>');
+    ld:[{'@type':'WebPage','@id':URL_+'/#webpage',url:URL_+'/',name:'Spinelli Real Estate Projects',isPartOf:{'@id':URL_+'/#website'},about:{'@id':URL_+'/#org'},inLanguage:'en-AU'}]},b,'<script src="/js/home.js" defer></script><script src="/js/reach.js" defer></script><script src="/js/home-form.js" defer></script>');
 }
 
 /* ---------- projects index ---------- */

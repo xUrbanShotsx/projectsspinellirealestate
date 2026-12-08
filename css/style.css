@@ -371,3 +371,38 @@ body[data-page="project"]{--pad:20px}
 @keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 @keyframes sentIn{from{opacity:0}to{opacity:1}}
 @media(prefers-reduced-motion:reduce){#contactform .ok *,#contactform.sent .ok{animation-duration:.01s!important;animation-delay:0s!important}}
+
+/* thank-you state (home form) */
+#homeform.sent>:not(.ok){display:none}
+#homeform.sent .ok{display:flex;flex-direction:column;align-items:center;text-align:center;border:0;padding:clamp(32px,6vw,72px) 0;outline:none;animation:sentIn .6s cubic-bezier(.2,.7,.2,1) both}
+#homeform .ok .tick{width:72px;height:72px;overflow:visible;animation:pop .6s .15s cubic-bezier(.2,1.4,.4,1) both}
+#homeform .ok .tick circle{fill:none;stroke:#5dc2e6;stroke-width:2;stroke-dasharray:164;stroke-dashoffset:164;animation:draw2 .8s .1s ease forwards}
+#homeform .ok .tick path{fill:none;stroke:#000;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:44;stroke-dashoffset:44;animation:draw2 .5s .7s ease forwards}
+#homeform .ok h3{margin-top:26px;font-size:clamp(30px,4vw,44px);text-transform:uppercase;font-weight:600;line-height:1;animation:rise .6s .9s both}
+#homeform .ok p{margin-top:14px;max-width:380px;color:var(--muted);line-height:1.5;animation:rise .6s 1.05s both}
+#homeform .ok .btn{margin-top:28px;background:transparent;color:var(--ink);cursor:pointer;animation:rise .6s 1.2s both}
+#homeform .ok .btn:hover{background:var(--ink);color:var(--bg)}
+@keyframes draw2{to{stroke-dashoffset:0}}
+@keyframes pop{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes sentIn{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){#homeform .ok *,#homeform.sent .ok{animation-duration:.01s!important;animation-delay:0s!important}}
+
+/* home enquiry section */
+.hc{display:grid;grid-template-columns:1fr 1.25fr;gap:clamp(30px,6vw,110px);align-items:start;padding:clamp(70px,9vw,130px) clamp(20px,6vw,110px)}
+.hc h2{font-size:clamp(32px,3.6vw,50px);text-transform:uppercase;font-weight:600;line-height:.95;letter-spacing:-.005em}
+.hc .lead-serif{margin-top:clamp(24px,3vw,44px)}.hc .lead-serif a{text-decoration:underline;text-underline-offset:3px}
+.hc-f{display:grid;gap:30px;align-content:start;position:relative}
+.hc-two{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,3vw,40px)}
+.hc-f input:not(.hp),.hc-f .dd-btn{width:100%;border:0;border-bottom:1px solid #000;border-radius:0;background:transparent;padding:10px 0;font:500 14px var(--sans);letter-spacing:.02em;text-transform:uppercase;color:#000;outline:none}
+.hc-f input::placeholder{color:#a3a3a3;opacity:1}
+.hc-f input:focus{border-bottom-color:#5dc2e6}
+.hc-f .dd-val.ph{color:#a3a3a3}
+.hc-f .dd{align-self:end}
+.hc-go{width:100%;margin-top:6px;height:40px;line-height:38px;padding:0;cursor:pointer}
+.hc-f .ok{margin-top:0}
+.hc-f .ok.err{color:#b00020}
+.hc-f button:disabled{opacity:.6;cursor:wait}
+@media(max-width:900px){.hc{grid-template-columns:1fr}}
+@media(max-width:560px){.hc-two{grid-template-columns:1fr;gap:30px}}
+.hc-f .dd{position:relative;z-index:5}
