@@ -410,3 +410,5 @@ body[data-page="project"]{--pad:20px}
 /* home intro: compact text block */
 .intro{max-width:none;margin:0;border:0;padding:clamp(70px,9vw,130px) var(--pad) clamp(20px,3vw,40px);text-align:center}
 .intro p.big{max-width:760px;margin:0 auto;font-size:clamp(19px,1.8vw,25px);line-height:1.4;text-align:center;text-wrap:balance}
+.intro p.big{max-width:50%;font-size:clamp(15px,1.3vw,19px);line-height:1.55;text-align:left;text-wrap:pretty}
+@media(max-width:800px){.intro p.big{max-width:100%;font-size:16px}}
